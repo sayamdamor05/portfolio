@@ -1,0 +1,222 @@
+.hero {
+  min-height: calc(100vh - 76px);
+  min-height: calc(100svh - 76px);
+  padding: clamp(12px, 2.5vw, 28px);
+  display: flex;
+  scroll-margin-top: 80px;
+}
+
+.frame {
+  flex: 1;
+  border: clamp(26px, 7vw, 88px) solid transparent;
+  border-image: url("/assets/engraved-border.webp") 132 150 150 150 round;
+  background: var(--frame);
+  position: relative;
+  display: flex;
+}
+
+.inner {
+  flex: 1;
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -7px;
+  padding: clamp(24px, 4vw, 56px) clamp(14px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(8px, 1.4vw, 16px);
+  position: relative;
+}
+
+.corner {
+  position: absolute;
+  font-size: 28px;
+  color: var(--red);
+  line-height: 1;
+}
+.tl { top: 6px; left: 10px; }
+.tr { top: 6px; right: 10px; transform: scaleX(-1); }
+.bl { bottom: 6px; left: 10px; transform: scaleY(-1); }
+.br { bottom: 6px; right: 10px; transform: scale(-1, -1); }
+
+.red {
+  color: var(--red);
+}
+
+.est {
+  font-family: var(--fellsc);
+  letter-spacing: 0.3em;
+  font-size: clamp(12px, 1.4vw, 16px);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.rule {
+  width: min(560px, 90%);
+  height: 6px;
+}
+.ruleTop {
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.ruleBottom {
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+
+.roles {
+  font-family: var(--fellsc);
+  font-size: clamp(15px, 2vw, 24px);
+  letter-spacing: 0.08em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  align-items: center;
+}
+
+.intro {
+  margin: 0;
+  font-style: italic;
+  font-size: clamp(15px, 1.6vw, 19px);
+  max-width: 52ch;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* ---------- Name ---------- */
+.name {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.9;
+  cursor: default;
+  gap: 6px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.first,
+.last {
+  display: flex;
+  font-weight: 400;
+}
+.first {
+  font-size: clamp(40px, 12vw, 190px);
+  line-height: 0.85;
+}
+.last {
+  font-size: clamp(36px, 10.5vw, 160px);
+  line-height: 0.95;
+}
+
+.letter {
+  display: inline-block;
+  position: relative;
+}
+.firstLetter {
+  font-family: var(--ultra);
+  letter-spacing: 0.01em;
+}
+.lastLetter {
+  font-family: var(--abril);
+  letter-spacing: 0.12em;
+}
+
+.ink {
+  display: inline-block;
+  opacity: 1;
+  transition: opacity 0.4s ease var(--d);
+}
+.firstLetter .ink {
+  color: var(--ink);
+}
+.lastLetter .ink {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.paper {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: transparent;
+  background-image: linear-gradient(rgba(60, 46, 32, 0.3), rgba(60, 46, 32, 0.3)), url("/assets/newsprint.png");
+  background-position: var(--bp);
+  background-size: auto, 560px 560px;
+  background-repeat: repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: url(#torn-edge);
+  opacity: 0;
+  transform: translateY(4px) scale(0.97);
+  will-change: opacity, transform;
+  transition: opacity 0.4s ease var(--d), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d);
+}
+
+.on .ink {
+  opacity: 0;
+}
+.on .paper {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Ticket stubs ---------- */
+.ctas {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: clamp(6px, 1.5vw, 14px);
+}
+
+.ticket {
+  --notch: radial-gradient(circle 10px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 10px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  -webkit-mask: var(--notch);
+  mask: var(--notch);
+  color: var(--paper);
+  padding: 6px 26px;
+  display: block;
+  transition: transform 0.2s;
+}
+.ticket:hover {
+  color: var(--paper);
+}
+.ticketRed {
+  background: var(--red);
+}
+.ticketRed:hover {
+  transform: rotate(-1.5deg) translateY(-2px);
+}
+.ticketInk {
+  background: var(--ink);
+}
+.ticketInk:hover {
+  transform: rotate(1.5deg) translateY(-2px);
+}
+
+.ticketInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top: 1px dashed var(--paper);
+  border-bottom: 1px dashed var(--paper);
+  padding: 8px 6px;
+}
+.ticketSmall {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  font-family: var(--fellsc);
+}
+.ticketBig {
+  font-family: var(--rye);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+}

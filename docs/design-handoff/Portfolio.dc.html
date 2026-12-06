@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Sayam Damor — A Playbill</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=League+Gothic&family=Rye&family=Special+Elite&family=Ultra&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#f1e6cf;color:#1c1611;font-family:'IM Fell English',Georgia,serif;-webkit-font-smoothing:antialiased;background-image:radial-gradient(rgba(120,90,40,.07) 1px,transparent 1px);background-size:5px 5px}
+*{box-sizing:border-box}
+a{color:#a82a1c;text-decoration:none}
+a:hover{color:#1c1611}
+::selection{background:#a82a1c;color:#f1e6cf}
+input,textarea{font:inherit}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0"><defs><filter id="torn-edge" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="5" seed="5" result="n"></feTurbulence><feDisplacementMap in="SourceAlpha" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="da"></feDisplacementMap><feComposite in="SourceGraphic" in2="da" operator="in" result="d"></feComposite><feMorphology in="d" operator="dilate" radius="1.6" result="dil"></feMorphology><feFlood flood-color="#2b2017" result="ink"></feFlood><feComposite in="ink" in2="dil" operator="in" result="rim"></feComposite><feGaussianBlur in="dil" stdDeviation="2.5" result="bl"></feGaussianBlur><feOffset in="bl" dx="2" dy="4" result="ob"></feOffset><feFlood flood-color="#1c1611" flood-opacity=".55" result="sc"></feFlood><feComposite in="sc" in2="ob" operator="in" result="sh"></feComposite><feMerge><feMergeNode in="sh"></feMergeNode><feMergeNode in="d"></feMergeNode></feMerge></filter></defs></svg>
+<nav style="position:sticky;top:0;z-index:50;background:#f1e6cf;border-bottom:4px double #1c1611;box-shadow:0 2px 0 #f1e6cf,0 3px 0 #1c1611">
+  <div style="max-width:1240px;margin:0 auto;padding:10px clamp(14px,3vw,28px);display:flex;align-items:center;justify-content:space-between;gap:20px">
+    <a href="#bill" style="display:flex;align-items:center;gap:12px;color:#1c1611">
+      <span style="display:grid;place-items:center;width:48px;height:48px;border:2px solid #1c1611;outline:1px solid #1c1611;outline-offset:3px;font-family:Rye,serif;font-size:20px;background:#1c1611;color:#f1e6cf">SD</span>
+      <span style="display:flex;flex-direction:column;line-height:1">
+        <span style="font-family:Rye,serif;font-size:18px;letter-spacing:.06em">SAYAM DAMOR</span>
+        <span style="font-family:'IM Fell English SC',serif;font-size:13px;letter-spacing:.18em;margin-top:4px;color:#5a4a38;white-space:nowrap">Software Engineer · Est. MMXXV</span>
+      </span>
+    </a>
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;gap:clamp(10px,1.6vw,22px);align-items:center;flex-wrap:wrap;justify-content:flex-end">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+          <a href="{{ n.href }}" style="font-family:'IM Fell English SC',serif;font-size:16px;letter-spacing:.06em;color:#1c1611;display:flex;gap:5px;align-items:baseline;padding:4px 0;border-bottom:1px solid transparent" style-hover="color:#a82a1c;border-bottom:1px solid #a82a1c"><span style="font-family:'Abril Fatface',serif;font-size:13px;color:#a82a1c">{{ n.num }}.</span>{{ n.label }}</a>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Open table of contents" style="background:#1c1611;color:#f1e6cf;border:none;outline:1px solid #1c1611;outline-offset:3px;font-family:'IM Fell English SC',serif;font-size:15px;letter-spacing:.1em;padding:12px 14px;cursor:pointer;min-height:44px">☰ Contents</button>
+    </sc-if>
+  </div>
+</nav>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeMenu }}" style="position:fixed;inset:0;z-index:60;background:rgba(28,22,17,.55)">
+    <div onClick="{{ stop }}" style="position:absolute;top:0;right:0;bottom:0;width:min(360px,88vw);background:#f1e6cf;border-left:6px double #1c1611;padding:28px 24px;overflow:auto;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:'IM Fell English SC',serif;letter-spacing:.2em;font-size:14px">Index</span>
+        <button onClick="{{ closeMenu }}" aria-label="Close" style="background:none;border:1px solid #1c1611;width:44px;height:44px;font-size:22px;cursor:pointer;color:#1c1611">×</button>
+      </div>
+      <div style="text-align:center;border-top:3px double #1c1611;border-bottom:3px double #1c1611;padding:14px 0">
+        <div style="font-family:Rye,serif;font-size:30px;line-height:1">Table of</div>
+        <div style="font-family:'Abril Fatface',serif;font-style:italic;font-size:40px;line-height:1;color:#a82a1c">Contents</div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+          <a href="{{ n.href }}" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:8px;padding:14px 0;border-bottom:1px dotted #1c1611;color:#1c1611;font-size:20px">
+            <span style="font-family:'Abril Fatface',serif;color:#a82a1c;min-width:40px">{{ n.num }}.</span>
+            <span style="font-family:'IM Fell English SC',serif;flex:1">{{ n.label }}</span>
+            <span style="font-style:italic;font-size:15px;color:#5a4a38">p. {{ n.page }}</span>
+          </a>
+        </sc-for>
+      </div>
+      <div style="text-align:center;font-size:26px;color:#a82a1c">☙ ❦ ❧</div>
+    </div>
+  </div>
+</sc-if>
+
+<header id="bill" style="min-height:calc(100vh - 76px);padding:clamp(12px,2.5vw,28px);display:flex;scroll-margin-top:80px">
+  <div style="flex:1;border:clamp(26px,7vw,88px) solid transparent;border-image:url('assets/engraved-border.webp') 132 150 150 150 round;background:#efe3c8;position:relative;display:flex">
+    <div style="flex:1;border:2px solid #1c1611;outline:1px solid #1c1611;outline-offset:-7px;padding:clamp(24px,4vw,56px) clamp(14px,4vw,56px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,1.4vw,16px);position:relative">
+      <span style="position:absolute;top:6px;left:10px;font-size:28px;color:#a82a1c">❦</span>
+      <span style="position:absolute;top:6px;right:10px;font-size:28px;color:#a82a1c;transform:scaleX(-1)">❦</span>
+      <span style="position:absolute;bottom:6px;left:10px;font-size:28px;color:#a82a1c;transform:scaleY(-1)">❦</span>
+      <span style="position:absolute;bottom:6px;right:10px;font-size:28px;color:#a82a1c;transform:scale(-1,-1)">❦</span>
+      <div style="font-family:'IM Fell English SC',serif;letter-spacing:.3em;font-size:clamp(12px,1.4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center"><span>Est. MMXXV</span><span style="color:#a82a1c">✦</span><span>Portfolio</span><span style="color:#a82a1c">✦</span><span>MMXXVI</span></div>
+      <div style="width:min(560px,90%);border-top:3px solid #1c1611;border-bottom:1px solid #1c1611;height:6px"></div>
+      <h1 onMouseEnter="{{ nameOn }}" onMouseLeave="{{ nameOff }}" onClick="{{ nameToggle }}" aria-label="Sayam Damor" style="margin:0;display:flex;flex-direction:column;align-items:center;line-height:.9;cursor:default;gap:6px">
+        <span aria-hidden="true" style="display:flex;font-weight:400;font-size:clamp(40px,12vw,190px);line-height:.85">
+          <sc-for list="{{ first }}" as="l" hint-placeholder-count="5">
+            <span style="display:inline-block;position:relative;font-family:{{ l.ff }};letter-spacing:{{ l.ls }}"><span style="display:inline-block;color:{{ l.c }};-webkit-text-stroke:{{ l.st }};opacity:{{ l.bo }};transition:opacity .4s ease {{ l.d }}">{{ l.ch }}</span><span aria-hidden="true" style="position:absolute;left:0;top:0;color:transparent;background-image:{{ l.bg }};background-position:{{ l.bp }};background-size:auto,560px 560px;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;filter:url(#torn-edge);opacity:{{ l.po }};transform:{{ l.pt }};will-change:opacity,transform;transition:opacity .4s ease {{ l.d }},transform .45s cubic-bezier(.2,.8,.2,1) {{ l.d }}">{{ l.ch }}</span></span>
+          </sc-for>
+        </span>
+        <span aria-hidden="true" style="display:flex;font-weight:400;font-size:clamp(36px,10.5vw,160px);line-height:.95">
+          <sc-for list="{{ last }}" as="l" hint-placeholder-count="5">
+            <span style="display:inline-block;position:relative;font-family:{{ l.ff }};letter-spacing:{{ l.ls }}"><span style="display:inline-block;color:{{ l.c }};-webkit-text-stroke:{{ l.st }};opacity:{{ l.bo }};transition:opacity .4s ease {{ l.d }}">{{ l.ch }}</span><span aria-hidden="true" style="position:absolute;left:0;top:0;color:transparent;background-image:{{ l.bg }};background-position:{{ l.bp }};background-size:auto,560px 560px;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;filter:url(#torn-edge);opacity:{{ l.po }};transform:{{ l.pt }};will-change:opacity,transform;transition:opacity .4s ease {{ l.d }},transform .45s cubic-bezier(.2,.8,.2,1) {{ l.d }}">{{ l.ch }}</span></span>
+          </sc-for>
+        </span>
+      </h1>
+      <div style="width:min(560px,90%);border-top:1px solid #1c1611;border-bottom:3px solid #1c1611;height:6px"></div>
+      <div style="font-family:'IM Fell English SC',serif;font-size:clamp(15px,2vw,24px);letter-spacing:.08em;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;align-items:center"><span>Full-Stack Engineer</span><span style="color:#a82a1c">·</span><span>AI Builder</span><span style="color:#a82a1c">·</span><span>Hackathon Finalist</span></div>
+      <p style="margin:0;font-style:italic;font-size:clamp(15px,1.6vw,19px);max-width:52ch;color:#3d3126;text-wrap:pretty">I build full-stack web applications and AI systems — from Mars-rover route planning to semantic search and voice assistants.</p>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:clamp(6px,1.5vw,14px)">
+        <a href="#exhibitions" style="-webkit-mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;background:#a82a1c;color:#f1e6cf;padding:6px 26px;display:block;transition:transform .2s" style-hover="transform:rotate(-1.5deg) translateY(-2px);color:#f1e6cf">
+          <span style="display:flex;flex-direction:column;align-items:center;border-top:1px dashed #f1e6cf;border-bottom:1px dashed #f1e6cf;padding:8px 6px"><span style="font-size:11px;letter-spacing:.3em;font-family:'IM Fell English SC',serif">Admit One · Nº IV</span><span style="font-family:Rye,serif;font-size:19px;letter-spacing:.04em">View the Exhibitions</span></span>
+        </a>
+        <a href="#calling-card" style="-webkit-mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;background:#1c1611;color:#f1e6cf;padding:6px 26px;display:block;transition:transform .2s" style-hover="transform:rotate(1.5deg) translateY(-2px);color:#f1e6cf">
+          <span style="display:flex;flex-direction:column;align-items:center;border-top:1px dashed #f1e6cf;border-bottom:1px dashed #f1e6cf;padding:8px 6px"><span style="font-size:11px;letter-spacing:.3em;font-family:'IM Fell English SC',serif">Correspondence · Nº VI</span><span style="font-family:Rye,serif;font-size:19px;letter-spacing:.04em">Get in Touch</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+<section id="about" style="scroll-margin-top:80px;max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,110px) clamp(16px,4vw,40px)">
+  <div style="text-align:center;border-top:6px double #1c1611;border-bottom:1px solid #1c1611;padding:14px 0 8px">
+    <div style="font-family:'IM Fell English SC',serif;font-size:14px;letter-spacing:.3em;color:#a82a1c">Section III</div>
+    <h2 style="margin:4px 0 0;font-family:'Abril Fatface',serif;font-weight:400;font-size:clamp(36px,7vw,84px);line-height:1;letter-spacing:.02em">The Daily Gazette</h2>
+  </div>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;border-bottom:3px double #1c1611;padding:8px 0;font-family:'IM Fell English SC',serif;font-size:14px;letter-spacing:.1em"><span>Vol. I · Nº 19</span><span>Odisha, December MMXXVI</span><span>Price: One Pull Request</span></div>
+  <h3 style="margin:clamp(22px,3vw,36px) 0 6px;text-align:center;font-family:Rye,serif;font-weight:400;font-size:clamp(24px,4vw,46px);line-height:1.05;text-wrap:balance">Full-Stack Engineer &amp; AI Builder</h3>
+  <p style="margin:0 0 clamp(22px,3vw,34px);text-align:center;font-style:italic;font-size:clamp(16px,1.8vw,20px);color:#3d3126">B.Tech CSE at NIT Rourkela · CTO at Jolt Studios</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,3vw,40px);align-items:start">
+    <figure style="margin:0;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div style="padding:10px;border:3px double #1c1611;border-radius:50%;width:min(300px,80%);aspect-ratio:4/5">
+        <div style="width:100%;height:100%;border-radius:50%;border:1px solid #1c1611;overflow:hidden;background:#e6d6b5">
+          <img src="assets/portrait.jpeg" alt="Portrait of Sayam Damor" style="width:100%;height:100%;object-fit:cover;object-position:38% 25%;display:block;filter:grayscale(1) sepia(.55) contrast(1.15) brightness(.98)"></img>
+        </div>
+      </div>
+      <figcaption style="text-align:center;font-family:'IM Fell English SC',serif;font-size:15px;letter-spacing:.08em;border-top:1px solid #1c1611;border-bottom:1px solid #1c1611;padding:6px 14px">Sayam Damor</figcaption>
+      <a href="#calling-card" style="margin-top:10px;width:min(300px,100%);border:1.5px solid #1c1611;outline:1px solid #1c1611;outline-offset:3px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;color:#1c1611" style-hover="background:#e6d6b5;color:#1c1611">
+        <span style="font-family:'Abril Fatface',serif;font-size:17px;letter-spacing:.1em">NOW ACCEPTING</span>
+        <span style="font-family:'League Gothic',sans-serif;font-size:58px;line-height:.9;letter-spacing:.01em">INTERNSHIPS</span>
+        <span style="font-family:'IM Fell English SC',serif;font-size:12px;letter-spacing:.24em">and</span>
+        <span style="font-family:Ultra,serif;font-size:26px;line-height:1.1">FREELANCE</span>
+        <span style="font-family:'IM Fell English SC',serif;font-size:17px;letter-spacing:.16em">Projects.</span>
+        <span style="width:50%;border-top:1px solid #1c1611;margin:8px 0"></span>
+        <span style="font-family:'Abril Fatface',serif;font-size:14px;letter-spacing:.08em">GET IN</span>
+        <span style="font-family:Rye,serif;font-size:20px;color:#a82a1c">Touch ☞</span>
+      </a>
+    </figure>
+    <div style="grid-column:span 2;columns:2 260px;column-gap:clamp(24px,3vw,40px);column-rule:1px solid #1c1611;font-size:clamp(17px,1.5vw,19px);line-height:1.55;text-align:justify;hyphens:auto">
+      <p style="margin:0 0 14px"><span style="float:left;font-family:Ultra,serif;font-size:5.2em;line-height:.82;padding:6px 10px 0 0;color:#a82a1c">S</span>I’m Sayam Damor, a full-stack engineer working on AI-driven products. I’m pursuing a B.Tech in Computer Science &amp; Engineering at NIT Rourkela, where I’ve studied since August 2025.</p>
+      <p style="margin:0 0 14px">Since November 2026 I’ve worked remotely as CTO &amp; Full-Stack Developer at <em>Jolt Studios</em>, where I own technical direction, architecture and delivery.</p>
+      <p style="margin:0 0 14px">I build web applications end to end — React and Next.js on the frontend, Node.js and Python on the backend. I’m most interested in problems where software has to reason under uncertainty, such as rover path planning, semantic search and voice interfaces for underserved users.</p>
+      <p style="margin:0">My Mars-rover planner, <em>ODYSSEY</em>, placed in the Top 12 at HackInnovision 2026. I’m open to collaborations, internships and freelance work — feel free to reach out.</p>
+      <p style="margin:16px 0 0;text-align:right;font-style:italic;font-size:16px;line-height:1.3;break-inside:avoid">S. DAMOR,<br><span style="font-family:'IM Fell English SC',serif;font-style:normal;font-size:14px;letter-spacing:.1em">December 2026.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="exhibitions" style="scroll-margin-top:80px;background:#1c1611;color:#f1e6cf;padding:clamp(56px,8vw,110px) clamp(16px,4vw,40px)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:clamp(32px,5vw,60px)">
+      <div style="font-family:'IM Fell English SC',serif;font-size:14px;letter-spacing:.3em;color:#e0a23a">IV · Now Showing</div>
+      <h2 style="margin:0;font-family:Rye,serif;font-weight:400;font-size:clamp(40px,8vw,100px);line-height:1;letter-spacing:.03em">EXHIBITIONS</h2>
+      <div style="display:flex;align-items:center;gap:14px;width:min(520px,90%);color:#e0a23a"><span style="flex:1;border-top:3px double #e0a23a"></span>☙ Five Acts ❧<span style="flex:1;border-top:3px double #e0a23a"></span></div>
+      <p style="margin:0;font-style:italic;font-size:18px;color:#d9cbb0">Select a project to view the full case study.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(18px,2.5vw,30px)">
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
+        <article onClick="{{ p.onOpen }}" role="button" tabindex="0" style="position:relative;overflow:hidden;background:#f1e6cf;color:#1c1611;padding:10px;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:6px 6px 0 #a82a1c" style-hover="transform:translate(-3px,-3px);box-shadow:10px 10px 0 #a82a1c">
+          
+          <div style="border:4px double #1c1611;padding:clamp(18px,2.4vw,26px) clamp(16px,2vw,24px);height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px">
+            <div style="font-family:'IM Fell English SC',serif;font-size:14px;letter-spacing:.3em;color:#a82a1c">— {{ p.act }} —</div>
+            <div style="width:80%;border-top:1px solid #1c1611;border-bottom:3px solid #1c1611;height:5px"></div>
+            <h3 style="margin:0;font-family:Ultra,serif;font-weight:400;font-size:clamp(34px,4vw,46px);line-height:.95;letter-spacing:.01em;overflow-wrap:anywhere">{{ p.title }}</h3>
+            <div style="font-family:'Abril Fatface',serif;font-style:italic;font-size:22px;color:#a82a1c;line-height:1">{{ p.sub }}</div>
+            <p style="margin:0;font-size:18px;line-height:1.4;font-style:italic;text-wrap:pretty;flex:1">{{ p.hook }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+              <sc-for list="{{ p.tech }}" as="t" hint-placeholder-count="5">
+                <span style="font-family:'Special Elite',monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border:1.5px solid #1c1611;padding:3px 7px;transform:rotate(-1deg)">{{ t }}</span>
+              </sc-for>
+            </div>
+            <div style="width:100%;border-top:1px dotted #1c1611;padding-top:12px;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-family:'IM Fell English SC',serif;font-size:17px">
+              <sc-if value="{{ p.live }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ p.live }}" target="_blank" rel="noopener" onClick="{{ p.stopLink }}" style="color:#a82a1c;padding:6px 0" style-hover="color:#1c1611">☞ See it Live</a>
+              </sc-if>
+              <a href="{{ p.src }}" target="_blank" rel="noopener" onClick="{{ p.stopLink }}" style="color:#1c1611;padding:6px 0" style-hover="color:#a82a1c">☞ Source</a>
+              <span style="color:#5a4a38;padding:6px 0;font-style:italic">View Details ⁂</span>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="inventory" style="scroll-margin-top:80px;max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) clamp(16px,4vw,40px)">
+  <div style="border:6px double #1c1611;padding:clamp(18px,3vw,36px)">
+    <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:clamp(24px,4vw,44px)">
+      <div style="font-family:'IM Fell English SC',serif;font-size:14px;letter-spacing:.3em;color:#a82a1c">V · Skills &amp; Tools</div>
+      <h2 style="margin:0;line-height:.95;display:flex;flex-direction:column;align-items:center">
+        <span style="font-family:'Abril Fatface',serif;font-style:italic;font-weight:400;font-size:clamp(22px,3vw,34px)">A Collection of</span>
+        <span style="font-family:Ultra,serif;font-weight:400;font-size:clamp(52px,10vw,120px);letter-spacing:.06em">SKILLS</span>
+      </h2>
+      <p style="margin:6px 0 0;font-style:italic;font-size:18px;color:#3d3126">Languages, frameworks and tools I work with.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.5px;background:#1c1611;border:1.5px solid #1c1611;outline:1px solid #1c1611;outline-offset:4px">
+      <sc-for list="{{ wares }}" as="g" hint-placeholder-count="7">
+        <div style="grid-column:{{ g.span }};padding:22px 20px 24px;display:flex;flex-direction:column;gap:12px;background:#f5ecda;text-align:center">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;border-bottom:1.5px solid #1c1611;padding-bottom:10px">
+            <span style="font-family:'IM Fell English SC',serif;font-size:13px;letter-spacing:.24em;color:#a82a1c">{{ g.n }}</span>
+            <span style="font-family:{{ g.face }};font-size:clamp(24px,2.6vw,30px);line-height:1.05;text-transform:uppercase">{{ g.cat }}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:center">
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+              <span style="font-size:19px;line-height:1.35">{{ it }}<span style="color:#a82a1c"> ·</span></span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="calling-card" style="scroll-margin-top:80px;max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) clamp(16px,4vw,40px)">
+  <div style="text-align:center;margin-bottom:clamp(28px,4vw,48px);display:flex;flex-direction:column;align-items:center;gap:6px">
+    <div style="font-family:'IM Fell English SC',serif;font-size:14px;letter-spacing:.3em;color:#a82a1c">VI · Contact</div>
+    <h2 style="margin:0;font-family:'Abril Fatface',serif;font-weight:400;font-size:clamp(42px,8vw,96px);line-height:1">Calling Card</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,3vw,40px);align-items:start">
+    <div style="grid-column:span 2;min-width:0;background:#f6e9b8;border:1px solid #1c1611;box-shadow:6px 6px 0 #1c1611;padding:clamp(18px,3vw,32px);font-family:'Special Elite',monospace">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:3px double #1c1611;padding-bottom:10px;margin-bottom:18px">
+        <span style="font-family:Rye,serif;font-size:clamp(20px,2.6vw,28px)">SEND A MESSAGE</span>
+        <span style="font-size:13px;letter-spacing:.1em">REPLY BY EMAIL</span>
+      </div>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ onSubmit }}" style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.12em">YOUR NAME
+              <input required value="{{ name }}" onChange="{{ onName }}" placeholder="Ada Lovelace" style="font-family:'Special Elite',monospace;font-size:17px;background:transparent;border:none;border-bottom:1.5px solid #1c1611;padding:8px 2px;color:#1c1611;outline:none;min-height:44px" style-focus="border-bottom:1.5px solid #a82a1c;background:#fff6d6"></input>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.12em">YOUR EMAIL
+              <input required type="email" value="{{ email }}" onChange="{{ onEmail }}" placeholder="ada@engine.co" style="font-family:'Special Elite',monospace;font-size:17px;background:transparent;border:none;border-bottom:1.5px solid #1c1611;padding:8px 2px;color:#1c1611;outline:none;min-height:44px" style-focus="border-bottom:1.5px solid #a82a1c;background:#fff6d6"></input>
+            </label>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.12em">MESSAGE
+            <textarea required rows="5" value="{{ msg }}" onChange="{{ onMsg }}" placeholder="I’d like to discuss a project…" style="font-family:'Special Elite',monospace;font-size:17px;line-height:2;background:repeating-linear-gradient(transparent 0 33px,#1c161144 33px 34px);border:none;padding:0 2px;color:#1c1611;outline:none;resize:vertical" style-focus="background-color:#fff6d6"></textarea>
+          </label>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+            <span style="font-size:13px;letter-spacing:.1em">WORDS: {{ wordCount }}</span>
+            <button type="submit" style="-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;background:#a82a1c;color:#f1e6cf;border:none;padding:6px 24px;cursor:pointer;transition:transform .2s" style-hover="transform:translateY(-2px) rotate(-1deg)">
+              <span style="display:block;border-top:1px dashed #f1e6cf;border-bottom:1px dashed #f1e6cf;padding:10px 4px;font-family:Rye,serif;font-size:18px">Send Message ☞</span>
+            </button>
+          </div>
+        </form>
+      </sc-if>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:14px">
+          <div style="width:120px;height:120px;border-radius:50%;border:3px double #a82a1c;color:#a82a1c;display:grid;place-items:center;transform:rotate(-12deg);font-family:Rye,serif;font-size:18px;line-height:1.1">SENT</div>
+          <p style="margin:0;font-size:18px;line-height:1.6">Thank you, {{ name }}. Your email app should now open with the message ready to send — I’ll reply to {{ email }}.</p>
+          <button onClick="{{ reset }}" style="font-family:'Special Elite',monospace;font-size:15px;background:none;border:1px solid #1c1611;padding:12px 18px;cursor:pointer;color:#1c1611" style-hover="background:#1c1611;color:#f6e9b8">SEND ANOTHER</button>
+        </div>
+      </sc-if>
+    </div>
+    <div style="background:#f5ecda;border:6px double #1c1611;padding:clamp(20px,3vw,30px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div style="width:150px;height:162px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#4a3d30,#1c1611 70%);border:3px double #f5ecda;outline:2px solid #1c1611;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#f5ecda">
+        <span style="font-family:'IM Fell English SC',serif;font-size:11px;letter-spacing:.28em">Edited by</span>
+        <span style="font-family:Rye,serif;font-size:58px;line-height:.9;text-shadow:2px 2px 0 #a82a1c">SD</span>
+        <span style="font-family:'IM Fell English SC',serif;font-size:11px;letter-spacing:.2em;border-top:1px solid #f5ecda;padding-top:3px">MMXXVI</span>
+      </div>
+      <div style="font-family:'IM Fell English SC',serif;font-size:14px;letter-spacing:.3em">With Kind Regards from</div>
+      <div style="font-family:Rye,serif;font-size:clamp(28px,3.4vw,38px);line-height:1">Sayam Damor</div>
+      <div style="font-style:italic;font-size:18px">Full-Stack Engineer &amp; CTO, Jolt Studios</div>
+      <div style="width:70%;border-top:1px solid #1c1611;border-bottom:3px solid #1c1611;height:5px"></div>
+      <a href="https://github.com/sayamdamor05" target="_blank" rel="noopener" style="font-family:'IM Fell English SC',serif;font-size:19px;padding:6px 0">☞ github.com/sayamdamor05</a>
+      <a href="https://www.linkedin.com/in/sayamdamor" target="_blank" rel="noopener" style="font-family:'IM Fell English SC',serif;font-size:19px;padding:6px 0">☞ linkedin.com/in/sayamdamor</a>
+      <a href="mailto:sayamdamor05@gmail.com" style="font-family:'IM Fell English SC',serif;font-size:19px;padding:6px 0">☞ sayamdamor05@gmail.com</a>
+      
+      
+    </div>
+  </div>
+</section>
+
+<footer style="border-top:6px double #1c1611;padding:clamp(24px,4vw,40px) clamp(16px,4vw,40px) 32px;display:flex;flex-direction:column;align-items:center;gap:14px">
+  <div style="max-width:1100px;width:100%;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);flex-wrap:wrap;border-top:1.5px solid #1c1611;border-bottom:1.5px solid #1c1611;padding:14px 0">
+    <span style="display:flex;flex-direction:column;align-items:center;line-height:1.1;text-align:center"><span style="font-family:'Abril Fatface',serif;font-size:clamp(17px,1.9vw,22px);letter-spacing:.06em">SAYAM DAMOR,</span><span style="font-family:'IM Fell English SC',serif;font-size:clamp(15px,1.6vw,18px);letter-spacing:.08em">Full-Stack Engineer,</span></span>
+    <span style="display:flex;align-items:center;gap:10px">
+      <span style="font-family:'League Gothic',sans-serif;font-size:clamp(64px,10vw,128px);line-height:.85">BUILT</span>
+      <span style="display:flex;flex-direction:column;align-items:center;font-family:'IM Fell English SC',serif;font-size:12px;line-height:1.1"><span>to</span><span>be</span></span>
+      <span style="font-family:'League Gothic',sans-serif;font-size:clamp(64px,10vw,128px);line-height:.85">SHIPPED.</span>
+    </span>
+    <span style="display:flex;flex-direction:column;align-items:center;line-height:1.1;text-align:center"><span style="font-family:'Abril Fatface',serif;font-size:clamp(17px,1.9vw,22px);letter-spacing:.06em">EVERY PROJECT,</span><span style="font-family:'IM Fell English SC',serif;font-size:clamp(15px,1.6vw,18px);letter-spacing:.08em">Since August 2025.</span></span>
+  </div>
+  <div style="display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:center;align-items:center;font-family:'IM Fell English SC',serif;font-size:15px;letter-spacing:.12em">
+    <span>Designed &amp; Built by Sayam Damor</span><span style="color:#a82a1c">❦</span><a href="#bill" style="font-family:'IM Fell English',serif;font-style:italic;letter-spacing:0;font-size:17px;padding:8px 0">☝ Back to Top</a>
+  </div>
+</footer>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:70;background:rgba(28,22,17,.7);display:grid;place-items:center;padding:clamp(10px,3vw,32px)">
+    <div onClick="{{ stop }}" role="dialog" aria-modal="true" style="background:#f1e6cf;width:min(860px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:10px;box-shadow:10px 10px 0 #a82a1c">
+      <div style="border:4px double #1c1611;padding:clamp(20px,4vw,44px);position:relative">
+        <button onClick="{{ closeModal }}" aria-label="Close" style="position:absolute;top:10px;right:10px;width:44px;height:44px;background:#1c1611;color:#f1e6cf;border:none;font-size:24px;cursor:pointer">×</button>
+        <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div style="font-family:'IM Fell English SC',serif;font-size:14px;letter-spacing:.3em;color:#a82a1c">— {{ active.act }} · Full Details —</div>
+          <h3 style="margin:0;font-family:Ultra,serif;font-weight:400;font-size:clamp(40px,7vw,76px);line-height:.95;overflow-wrap:anywhere">{{ active.title }}</h3>
+          <div style="font-family:'Abril Fatface',serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);color:#a82a1c">{{ active.sub }}</div>
+          <sc-if value="{{ active.award }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#a82a1c;color:#f1e6cf;padding:6px 18px;font-family:'IM Fell English SC',serif;letter-spacing:.1em;font-size:15px;border-top:1px dashed #f1e6cf;border-bottom:1px dashed #f1e6cf">★ Top XII Runner-up · HackInnovision MMXXVI · Track A</div>
+          </sc-if>
+          <div style="width:80%;border-top:3px solid #1c1611;border-bottom:1px solid #1c1611;height:6px;margin:6px 0"></div>
+        </div>
+        <p style="margin:18px 0;font-size:clamp(18px,1.8vw,20px);line-height:1.6;text-wrap:pretty"><span style="font-family:Rye,serif;color:#a82a1c">☞ </span>{{ active.desc }}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px">
+          <div>
+            <div style="font-family:'IM Fell English SC',serif;font-size:18px;border-bottom:3px double #1c1611;padding-bottom:4px;margin-bottom:10px">Key Features</div>
+            <sc-for list="{{ active.points }}" as="pt" hint-placeholder-count="3">
+              <div style="font-size:17px;line-height:1.45;padding:5px 0;border-bottom:1px dotted #1c1611;display:flex;gap:8px"><span style="color:#a82a1c">✦</span><span>{{ pt }}</span></div>
+            </sc-for>
+          </div>
+          <div>
+            <div style="font-family:'IM Fell English SC',serif;font-size:18px;border-bottom:3px double #1c1611;padding-bottom:4px;margin-bottom:12px">Tech Stack</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ active.tech }}" as="t" hint-placeholder-count="6">
+                <span style="font-family:'Special Elite',monospace;font-size:13px;text-transform:uppercase;border:1.5px solid #1c1611;padding:4px 8px">{{ t }}</span>
+              </sc-for>
+            </div>
+            <div style="margin-top:12px;font-style:italic;font-size:15px;color:#5a4a38">Repository: {{ active.repo }}</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:28px">
+          <sc-if value="{{ active.live }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ active.live }}" target="_blank" rel="noopener" style="background:#a82a1c;color:#f1e6cf;padding:5px;display:block" style-hover="background:#1c1611;color:#f1e6cf"><span style="display:block;border:1px dashed #f1e6cf;padding:10px 18px;font-family:Rye,serif;font-size:17px">☞ See it Live</span></a>
+          </sc-if>
+          <a href="{{ active.src }}" target="_blank" rel="noopener" style="background:#1c1611;color:#f1e6cf;padding:5px;display:block" style-hover="background:#a82a1c;color:#f1e6cf"><span style="display:block;border:1px dashed #f1e6cf;padding:10px 18px;font-family:Rye,serif;font-size:17px">☞ Source</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1200, menu: false, open: null, sent: false, name: '', email: '', msg: '' };
+  componentDidMount() {
+    this._r = () => this.setState({ w: window.innerWidth });
+    this._k = e => { if (e.key === 'Escape') this.setState({ open: null, menu: false }); };
+    window.addEventListener('resize', this._r);
+    window.addEventListener('keydown', this._k);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._r); window.removeEventListener('keydown', this._k); }
+  componentDidUpdate() {
+    const lock = this.state.open !== null || this.state.menu;
+    if (lock !== !!this._lock) { this._lock = lock; document.body.style.overflow = lock ? 'hidden' : ''; }
+  }
+  projects() {
+    return [
+      { id: 0, act: 'Act I', title: 'ODYSSEY', sub: 'MARS-09', repo: 'Jalebi', award: true,
+        hook: 'Autonomous Mars-rover route planning that replans around hidden hazards and logs every decision.',
+        desc: 'Autonomous Mars-rover traverse planning under uncertainty. It plans a route from orbital data, discovers hidden hazards, replans by itself, and logs every decision alongside the evidence behind it.',
+        points: ['Bayesian belief map of the terrain', 'Risk-aware A* planner with Pareto-optimal routes', 'AI4MARS U-Net perception model', 'Real NASA HiRISE terrain data', '147 tests'],
+        tech: ['Python', 'PyTorch', 'NumPy', 'Streamlit'],
+        live: 'https://mars09.streamlit.app', src: 'https://github.com/sayamdamor05/Jalebi' },
+      { id: 1, act: 'Act II', title: 'PodSeek', sub: 'Semantic Search', repo: 'podseek',
+        hook: 'Semantic search for YouTube transcripts that jumps to the exact matching moment.',
+        desc: 'AI semantic search for YouTube. Paste a video URL, search the transcript by concept or keyword, and jump straight to the matching moment.',
+        points: ['Transcript embeddings via Google Gemini', 'Vector search on PostgreSQL + pgvector', 'Dockerised with CI'],
+        tech: ['Next.js', 'TypeScript', 'Gemini', 'pgvector'],
+        live: 'https://podseek.netlify.app', src: 'https://github.com/sayamdamor05/podseek' },
+      { id: 2, act: 'Act III', title: 'LokVani', sub: 'AI', repo: 'lokvani-ai',
+        hook: 'A voice-first AI assistant for India’s farmers and micro-vendors, with human verification for high-stakes answers.',
+        desc: 'Users speak in Hindi or English. A Gemini risk classifier routes high-stakes answers — loans, schemes, pesticide dosage — to a local Kirana-store “Trust Node” for human verification. Includes a crowdsourced Mandi price feed. Built for “AI for Public Good”.',
+        points: ['Web Speech API speech-to-text & text-to-speech', 'Gemini risk classifier with human-in-the-loop', 'Crowdsourced Mandi price feed'],
+        tech: ['React', 'Web Speech API', 'Gemini'],
+        live: 'https://lokvani-ai.vercel.app/', src: 'https://github.com/sayamdamor05/lokvani-ai' },
+      { id: 3, act: 'Act IV', title: 'FSOC PAT', sub: 'Virtual Simulator', repo: 'Project-Shawrma',
+        hook: 'A 3D simulator for pointing, acquisition and tracking in free-space optical links.',
+        desc: 'A 3D simulator for Pointing, Acquisition & Tracking in free-space optical communication, with live telemetry and benchmarking.',
+        points: ['PID-gain tuning', 'Jitter, turbulence & line-of-sight-loss injection', 'Live telemetry over WebSocket', 'Desktop build via Tauri'],
+        tech: ['React', 'Three.js', 'WebSockets', 'Tauri'],
+        live: null, src: 'https://github.com/sayamdamor05/Project-Shawrma' },
+      { id: 4, act: 'Act V', title: 'YAKITODO', sub: 'Pixel RPG', repo: 'project-yakitori',
+        hook: 'A pixel-art RPG to-do app with quests, levels, streaks and analytics.',
+        desc: 'A gamified RPG to-do app with quests, leveling, streaks, a shop, a drone companion, a study room, analytics and retro audio.',
+        points: ['Quests, levels, streaks & shop', 'Drone companion & study room', 'Firebase Auth, Helmet & rate-limit security'],
+        tech: ['React', 'TypeScript', 'Express', 'MongoDB', 'Firebase'],
+        live: 'https://yakitodo.vercel.app/', src: 'https://github.com/sayamdamor05/project-yakitori' }
+    ];
+  }
+  renderVals() {
+    const s = this.state;
+    const desktop = s.w >= 1120;
+    const ps = this.projects().map(p => ({ ...p, onOpen: () => this.setState({ open: p.id }), stopLink: e => e.stopPropagation() }));
+    const active = s.open !== null ? ps[s.open] : null;
+    const on = s.nameHover;
+    const img = "url('assets/newsprint.png')";
+    const faces = ["Ultra,serif", "'Abril Fatface',serif", "Rye,serif", "'League Gothic',sans-serif"];
+    const rots = [-3, 2, -2, 3, -1, 2, -3, 1, -2, 3];
+    const mk = (word, base, off) => word.split('').map((ch, i) => {
+      const j = i + off;
+      return { ch, ff: base.ff, ls: base.ls, c: base.c, st: base.st,
+        bg: 'linear-gradient(rgba(60,46,32,.3),rgba(60,46,32,.3)),' + img,
+        bp: '0 0,' + ((j * 37) % 100) + '% ' + ((j * 23) % 100) + '%',
+        bo: on ? 0 : 1, po: on ? 1 : 0, pt: on ? 'none' : 'translateY(4px) scale(.97)',
+        d: (i * 30) + 'ms' };
+    });
+    const first = mk('SAYAM', { ff: 'Ultra,serif', c: '#1c1611', st: '0px transparent', ls: '.01em' }, 0);
+    const last = mk('DAMOR', { ff: "'Abril Fatface',serif", c: 'transparent', st: '2px #1c1611', ls: '.12em' }, 5);
+    return {
+      first, last,
+      nameOn: () => this.setState({ nameHover: true }),
+      nameOff: () => this.setState({ nameHover: false }),
+      nameToggle: () => this.setState({ nameHover: !s.nameHover }),
+      desktop, mobile: !desktop,
+ menuOpen: s.menu && !desktop,
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      stop: e => e.stopPropagation(),
+      nav: [
+        { num: 'II', label: 'Home', href: '#bill', page: 1 },
+        { num: 'III', label: 'About', href: '#about', page: 2 },
+        { num: 'IV', label: 'Exhibitions', href: '#exhibitions', page: 3 },
+        { num: 'V', label: 'Skills', href: '#inventory', page: 4 },
+        { num: 'VI', label: 'Calling Card', href: '#calling-card', page: 5 }
+      ],
+      wares: [
+        { n: 'Nº 1', cat: 'Languages', span: 'auto', face: "Ultra,serif", items: ['TypeScript', 'JavaScript', 'Python'] },
+        { n: 'Nº 2', cat: 'Frontend', span: 'auto', face: "Rye,serif", items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'GSAP', 'Recharts'] },
+        { n: 'Nº 3', cat: 'Backend', span: 'auto', face: "'Abril Fatface',serif", items: ['Node.js', 'Express', 'REST APIs'] },
+        { n: 'Nº 4', cat: 'Data', span: 'auto', face: "'League Gothic',sans-serif", items: ['PostgreSQL + pgvector', 'MongoDB', 'Firebase'] },
+        { n: 'Nº 5', cat: 'AI & ML', span: 'auto', face: "Rye,serif", items: ['Google Gemini (LLM + embeddings)', 'PyTorch', 'U-Net segmentation', 'Bayesian inference'] },
+        { n: 'Nº 6', cat: 'Scientific Python', span: 'auto', face: "'Abril Fatface',serif", items: ['NumPy', 'SciPy', 'Pandas', 'Plotly', 'Streamlit', 'Rasterio'] },
+        { n: 'Nº 7', cat: 'Tooling & Deploy', span: '1 / -1', face: "'League Gothic',sans-serif", items: ['Git', 'GitHub Actions CI', 'Docker', 'Netlify', 'Streamlit Cloud', 'Cloudinary'] }
+      ],
+      projects: ps, modalOpen: !!active, active: active || ps[0],
+      closeModal: () => this.setState({ open: null }),
+      name: s.name, email: s.email, msg: s.msg, sent: s.sent, notSent: !s.sent,
+      onName: e => this.setState({ name: e.target.value }),
+      onEmail: e => this.setState({ email: e.target.value }),
+      onMsg: e => this.setState({ msg: e.target.value }),
+      wordCount: (s.msg.trim() ? s.msg.trim().split(/\s+/).length : 0),
+      onSubmit: e => { e.preventDefault(); const sub = encodeURIComponent('Portfolio enquiry from ' + s.name); const body = encodeURIComponent(s.msg + '\n\n— ' + s.name + ' (' + s.email + ')'); window.location.href = 'mailto:sayamdamor05@gmail.com?subject=' + sub + '&body=' + body; this.setState({ sent: true }); },
+      reset: () => this.setState({ sent: false, name: '', email: '', msg: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

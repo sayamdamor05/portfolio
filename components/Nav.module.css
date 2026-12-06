@@ -1,0 +1,228 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 4px double var(--ink);
+  box-shadow: 0 2px 0 var(--paper), 0 3px 0 var(--ink);
+}
+
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px clamp(14px, 3vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+}
+.brand:hover {
+  color: var(--ink);
+}
+
+.mono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+  font-family: var(--rye);
+  font-size: 20px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.brandName {
+  font-family: var(--rye);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+}
+.brandSub {
+  font-family: var(--fellsc);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  margin-top: 4px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.links {
+  display: none;
+  gap: clamp(10px, 1.6vw, 22px);
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.link {
+  font-family: var(--fellsc);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+}
+.link:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+.num {
+  font-family: var(--abril);
+  font-size: 13px;
+  color: var(--red);
+}
+
+.menuBtn {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+  font-family: var(--fellsc);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  padding: 12px 14px;
+  cursor: pointer;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+@media (min-width: 1120px) {
+  .links {
+    display: flex;
+  }
+  .menuBtn {
+    display: none;
+  }
+}
+
+/* Drawer */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(28, 22, 17, 0.55);
+}
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 88vw);
+  background: var(--paper);
+  border-left: 6px double var(--ink);
+  padding: 28px 24px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.drawerHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.index {
+  font-family: var(--fellsc);
+  letter-spacing: 0.2em;
+  font-size: 14px;
+}
+.close {
+  background: none;
+  border: 1px solid var(--ink);
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.tocTitle {
+  text-align: center;
+  border-top: 3px double var(--ink);
+  border-bottom: 3px double var(--ink);
+  padding: 14px 0;
+}
+.tocTop {
+  font-family: var(--rye);
+  font-size: 30px;
+  line-height: 1;
+}
+.tocBottom {
+  font-family: var(--abril);
+  font-style: italic;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--red);
+}
+.tocList {
+  display: flex;
+  flex-direction: column;
+}
+.tocItem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px dotted var(--ink);
+  color: var(--ink);
+  font-size: 20px;
+}
+.tocItem:hover {
+  color: var(--red);
+}
+.tocNum {
+  font-family: var(--abril);
+  color: var(--red);
+  min-width: 40px;
+}
+.tocLabel {
+  font-family: var(--fellsc);
+  flex: 1;
+}
+.tocPage {
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+}
+.fleurons {
+  text-align: center;
+  font-size: 26px;
+  color: var(--red);
+}
+
+/* Small phones: keep the brand and menu button on one line without overflow. */
+@media (max-width: 520px) {
+  .brand {
+    min-width: 0;
+  }
+  .brandSub {
+    white-space: normal;
+    line-height: 1.25;
+    letter-spacing: 0.12em;
+  }
+  .menuLabel {
+    display: none;
+  }
+  .menuBtn {
+    min-width: 44px;
+    font-size: 20px;
+    padding: 8px 12px;
+  }
+}

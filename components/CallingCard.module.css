@@ -1,0 +1,262 @@
+.section {
+  scroll-margin-top: 80px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 110px) clamp(16px, 4vw, 40px);
+}
+
+.head {
+  text-align: center;
+  margin-bottom: clamp(28px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.kicker {
+  font-family: var(--fellsc);
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: var(--red);
+}
+.title {
+  margin: 0;
+  font-family: var(--abril);
+  font-size: clamp(42px, 8vw, 96px);
+  line-height: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  align-items: start;
+}
+
+/* ---------- Typewriter form ---------- */
+.form {
+  grid-column: span 2;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: clamp(18px, 3vw, 32px);
+  font-family: var(--elite);
+}
+@media (max-width: 800px) {
+  .form {
+    grid-column: auto;
+  }
+}
+.formHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+.formTitle {
+  font-family: var(--rye);
+  font-size: clamp(20px, 2.6vw, 28px);
+}
+.small {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.input {
+  font-family: var(--elite);
+  font-size: 17px;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+  padding: 8px 2px;
+  color: var(--ink);
+  outline: none;
+  min-height: 44px;
+}
+.input:focus {
+  border-bottom-color: var(--red);
+  background: #fff6d6;
+}
+.textarea {
+  font-family: var(--elite);
+  font-size: 17px;
+  line-height: 2;
+  background: repeating-linear-gradient(transparent 0 33px, #1c161144 33px 34px);
+  border: none;
+  border-radius: 0;
+  padding: 0 2px;
+  color: var(--ink);
+  outline: none;
+  resize: vertical;
+}
+.textarea:focus {
+  background-color: #fff6d6;
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(28, 22, 17, 0.45);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.send {
+  --notch: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  -webkit-mask: var(--notch);
+  mask: var(--notch);
+  background: var(--red);
+  color: var(--paper);
+  border: none;
+  padding: 6px 24px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.send:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+.send span {
+  display: block;
+  border-top: 1px dashed var(--paper);
+  border-bottom: 1px dashed var(--paper);
+  padding: 10px 4px;
+  font-family: var(--rye);
+  font-size: 18px;
+}
+
+.sent {
+  text-align: center;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.sent p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.stamp {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px double var(--red);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  transform: rotate(-12deg);
+  font-family: var(--rye);
+  font-size: 18px;
+  line-height: 1.1;
+}
+.another {
+  font-family: var(--elite);
+  font-size: 15px;
+  background: none;
+  border: 1px solid var(--ink);
+  padding: 12px 18px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.another:hover {
+  background: var(--ink);
+  color: var(--card);
+}
+
+/* ---------- Calling card ---------- */
+.card {
+  background: var(--paper-alt);
+  border: 6px double var(--ink);
+  padding: clamp(20px, 3vw, 30px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.emblem {
+  width: 150px;
+  height: 162px;
+  border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 35% 30%, #4a3d30, var(--ink) 70%);
+  border: 3px double var(--paper-alt);
+  outline: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--paper-alt);
+}
+.emblemTop {
+  font-family: var(--fellsc);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+}
+.emblemSD {
+  font-family: var(--rye);
+  font-size: 58px;
+  line-height: 0.9;
+  text-shadow: 2px 2px 0 var(--red);
+}
+.emblemYear {
+  font-family: var(--fellsc);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  border-top: 1px solid var(--paper-alt);
+  padding-top: 3px;
+}
+.regards {
+  font-family: var(--fellsc);
+  font-size: 14px;
+  letter-spacing: 0.3em;
+}
+.cardName {
+  font-family: var(--rye);
+  font-size: clamp(28px, 3.4vw, 38px);
+  line-height: 1;
+}
+.cardRole {
+  font-style: italic;
+  font-size: 18px;
+}
+.cardRule {
+  width: 70%;
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  height: 5px;
+}
+.cardLink {
+  font-family: var(--fellsc);
+  font-size: 19px;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
