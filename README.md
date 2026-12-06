@@ -1,4 +1,4 @@
-# Sayam Damor — A Playbill
+# Sayam Damor — Portfolio
 
 Personal portfolio of Sayam Damor (Full-Stack Engineer · AI Builder), designed as a Victorian letterpress playbill / 1860s newspaper.
 

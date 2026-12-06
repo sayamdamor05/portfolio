@@ -25,11 +25,11 @@ const fellSC = IM_Fell_English_SC({ weight: "400", subsets: ["latin"], variable:
 const elite = Special_Elite({ weight: "400", subsets: ["latin"], variable: "--f-elite", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Sayam Damor — A Playbill",
+  title: "Sayam Damor — Portfolio",
   description:
     "Sayam Damor — Full-Stack Engineer, AI Builder and CTO at Jolt Studios. Projects, skills and contact.",
   openGraph: {
-    title: "Sayam Damor — A Playbill",
+    title: "Sayam Damor — Portfolio",
     description: "Full-Stack Engineer · AI Builder",
     type: "website",
   },
