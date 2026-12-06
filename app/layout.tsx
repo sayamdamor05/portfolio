@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "Sayam Damor — Full-Stack Engineer, AI Builder and CTO at Jolt Studios. Projects, skills and contact.",
   openGraph: {
     title: "Sayam Damor — A Playbill",
-    description: "Full-Stack Engineer · AI Builder · Hackathon Finalist",
+    description: "Full-Stack Engineer · AI Builder",
     type: "website",
   },
 };

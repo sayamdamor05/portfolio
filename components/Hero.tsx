@@ -27,8 +27,6 @@ export default function Hero() {
             <span>Full-Stack Engineer</span>
             <span className={s.red}>·</span>
             <span>AI Builder</span>
-            <span className={s.red}>·</span>
-            <span>Hackathon Finalist</span>
           </div>
           <p className={s.intro}>
             I build full-stack web applications and AI systems — from Mars-rover route planning to semantic search
